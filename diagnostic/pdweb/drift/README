@@ -1,7 +1,12 @@
 # ivia_drift.sh - configuration drift detector for IBM Verify Identity Access (IVIA)
 # Uses only curl + jq against the LMI REST API. Read-only: it never changes the appliance.
 #
-# Environment:
+############# Scope in one sentence##########
+#`ivia_drift.sh` covers **reverse proxy (WebSEAL / pdweb) instances only**: their configuration stanzas, their junctions, and the appliance's list of undeployed LMI changes. 
+#It does **not** collect LDAP, policy server, runtime, federation or certificate configuration.
+#
+#
+# Required Environments:
 #   IVIA_HOST       required, LMI base URL, e.g. https://ivia.example.com:9443
 #   IVIA_USER       LMI user (default: admin)
 #   IVIA_PASS       LMI password (prompted if unset)
@@ -12,6 +17,9 @@
 #   DRIFT_MASK_KEYS    regex of entry keys whose values are masked in snapshots
 #
 # Exit codes: 0 no drift, 1 drift found, 2 usage/connection error.
+#
+#
+
 #
 # This tool is used to detect configuration differences between two nodes.
 # To use, first set the environments above for the first node being compared:
