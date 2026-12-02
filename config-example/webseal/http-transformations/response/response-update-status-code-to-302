@@ -1,0 +1,2 @@
+HTTPResponse.setStatusCode(302)
+HTTPResponse.setStatusMsg("Found")
